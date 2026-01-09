@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>投影画面校准工具 | Projector Calibration Tool</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <canvas id="calibrationCanvas"></canvas>
+
+    <div id="controls" class="controls-panel">
+        <div class="control-header">
+            <h3>网格校准小工具</h3>
+            <button id="fullscreenBtn">进入全屏</button>
+        </div>
+
+        <div class="control-group">
+            <label>横向大格子数量: <span id="gridCountVal">10</span></label>
+            <input type="range" id="gridCount" min="2" max="30" value="10">
+        </div>
+
+        <div class="toggle-row">
+            <div class="toggle-item">
+                <label>彩虹</label>
+                <div class="toggle-switch small">
+                    <input type="checkbox" id="rainbowMode" checked>
+                    <label for="rainbowMode"></label>
+                </div>
+            </div>
+            <div class="toggle-item">
+                <label>圆圈</label>
+                <div class="toggle-switch small">
+                    <input type="checkbox" id="showCircle" checked>
+                    <label for="showCircle"></label>
+                </div>
+            </div>
+            <div class="toggle-item">
+                <label>斜线</label>
+                <div class="toggle-switch small">
+                    <input type="checkbox" id="showDiagonals" checked>
+                    <label for="showDiagonals"></label>
+                </div>
+            </div>
+        </div>
+
+        <div class="control-group">
+            <label>加载背景图</label>
+            <div style="display: flex; gap: 8px; align-items: center;">
+                <input type="file" id="bgInput" accept="image/*" style="flex: 1; max-width: 140px;">
+                <button id="clearBgBtn"
+                    style="background: #dc3545; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-size: 0.8rem;">清除</button>
+            </div>
+        </div>
+
+        <div class="control-group pen-controls">
+            <div style="display: flex; gap: 8px;">
+                <button id="penBtn"
+                    style="flex: 1; background: #6c757d; color: white; border: none; padding: 8px; border-radius: 6px; cursor: pointer;">开启画笔</button>
+                <button id="clearPenBtn"
+                    style="background: #dc3545; color: white; border: none; padding: 8px; border-radius: 6px; cursor: pointer;">清除</button>
+            </div>
+        </div>
+
+        <div id="screenPickerGroup" class="control-group hidden">
+            <label>全屏目标显示器</label>
+            <select id="screenSelect"
+                style="width: 100%; padding: 4px; border-radius: 4px; background: #333; color: white; border: 1px solid #555;"></select>
+        </div>
+
+        <div class="control-group">
+            <button id="saveBtn"
+                style="width: 100%; background: #28a745; color: white; border: none; padding: 8px; border-radius: 6px; cursor: pointer; margin-top: 5px;">保存当前画面</button>
+        </div>
+
+        <hr>
+
+        <div class="control-group">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <label style="margin-bottom: 0;">线条粗细设置</label>
+                <div class="toggle-switch small">
+                    <input type="checkbox" id="showAdvanced">
+                    <label for="showAdvanced"></label>
+                </div>
+            </div>
+        </div>
+
+        <div id="advancedControls" class="advanced-panel hidden">
+            <div class="control-group">
+                <label>外边框粗细: <span id="borderWidthVal">4</span>px</label>
+                <input type="range" id="borderWidth" min="1" max="20" value="4">
+            </div>
+
+            <div class="control-group">
+                <label>网格线粗细: <span id="gridLineWidthVal">1</span>px</label>
+                <input type="range" id="gridLineWidth" min="1" max="10" value="1">
+            </div>
+
+            <div class="control-group">
+                <label>中心圆粗细: <span id="circleWidthVal">2</span>px</label>
+                <input type="range" id="circleWidth" min="1" max="15" value="2">
+            </div>
+
+            <div class="control-group">
+                <label>对角线粗细: <span id="diagonalWidthVal">2</span>px</label>
+                <input type="range" id="diagonalWidth" min="1" max="15" value="2">
+            </div>
+        </div>
+
+        <div class="hint">按 H 键隐藏控制面板</div>
+        <div style="font-size: 0.7rem; color: #666; text-align: center; margin-top: 15px; letter-spacing: 1px;">深圳零一数字创意
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
